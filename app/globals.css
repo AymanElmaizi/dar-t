@@ -1,26 +1,238 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  color-scheme: light;
+  --background: #f8f3ea;
+  --surface: #fffaf2;
+  --surface-muted: #efe3d1;
+  --text: #211b17;
+  --muted: #75675a;
+  --line: rgba(91, 71, 49, 0.16);
+  --gold: #b08a3a;
+  --gold-soft: #dfc57c;
+  --olive: #586245;
+  --clay: #9b5d4b;
+  --burgundy: #6f2637;
+  --indigo: #293354;
+  --shadow: 0 18px 50px rgba(42, 29, 18, 0.12);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+.dark {
+  color-scheme: dark;
+  --background: #12100e;
+  --surface: #1c1814;
+  --surface-muted: #2a241e;
+  --text: #f6eddf;
+  --muted: #c6b8a6;
+  --line: rgba(232, 206, 151, 0.18);
+  --gold: #d0aa55;
+  --gold-soft: #ecd58b;
+  --olive: #9aa37c;
+  --clay: #cf8770;
+  --burgundy: #c86a82;
+  --indigo: #9ca8d2;
+  --shadow: 0 22px 56px rgba(0, 0, 0, 0.34);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 body {
+  margin: 0;
+  background:
+    linear-gradient(135deg, rgba(88, 98, 69, 0.06), transparent 34rem),
+    radial-gradient(circle at 8% 4%, rgba(176, 138, 58, 0.1), transparent 22rem),
+    radial-gradient(circle at 92% 96%, rgba(111, 38, 55, 0.08), transparent 24rem),
+    var(--background);
+  color: var(--text);
+  font-family:
+    ui-sans-serif,
+    system-ui,
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    sans-serif;
+  font-size: 16px;
+  letter-spacing: 0;
+}
+
+body::selection {
+  background: rgba(176, 138, 58, 0.25);
+}
+
+:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+.font-serif-display {
+  font-family:
+    "Cormorant Garamond",
+    "Bodoni 72",
+    "Didot",
+    Georgia,
+    serif;
+}
+
+.zellige-bg {
+  position: relative;
+  overflow-x: hidden;
+}
+
+.zellige-bg::before,
+.zellige-bg::after {
+  content: "";
+  position: fixed;
+  width: min(48vw, 440px);
+  aspect-ratio: 1;
+  pointer-events: none;
+  opacity: 0.075;
+  z-index: -1;
+  background:
+    linear-gradient(45deg, transparent 44%, var(--gold) 45% 55%, transparent 56%),
+    linear-gradient(-45deg, transparent 44%, var(--gold) 45% 55%, transparent 56%),
+    radial-gradient(circle, transparent 34%, var(--gold) 35% 38%, transparent 39%);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(circle, #000 0 34%, transparent 72%);
+}
+
+.zellige-bg::before {
+  top: -8rem;
+  left: -9rem;
+}
+
+.zellige-bg::after {
+  right: -9rem;
+  bottom: -10rem;
+  transform: rotate(18deg);
+}
+
+.container-soft {
+  width: min(1120px, calc(100% - 32px));
+  margin-inline: auto;
+}
+
+.container-wide {
+  width: min(1320px, calc(100% - 24px));
+  margin-inline: auto;
+}
+
+.moroccan-corners {
+  border-radius: 18px 6px 18px 6px;
+}
+
+.moroccan-corners-sm {
+  border-radius: 12px 4px 12px 4px;
+}
+
+.gold-thread {
+  filter: drop-shadow(0 0 10px rgba(176, 138, 58, 0.25));
+}
+
+.tap-target {
+  min-height: 44px;
+  min-width: 44px;
+}
+
+.field {
+  min-height: 44px;
+  border: 1px solid var(--line);
   background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  padding: 0.75rem 1rem;
+  outline: none;
+  border-radius: 12px 4px 12px 4px;
+}
+
+.field:focus {
+  border-color: var(--gold);
+}
+
+.luxury-panel {
+  border: 1px solid var(--line);
+  background:
+    linear-gradient(145deg, rgba(255, 255, 255, 0.32), transparent),
+    var(--surface);
+  box-shadow: var(--shadow);
+}
+
+.stitched-frame {
+  position: relative;
+}
+
+.stitched-frame::after {
+  content: "";
+  position: absolute;
+  inset: 10px;
+  border: 1px solid rgba(223, 197, 124, 0.42);
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  transform: scale(0.985);
+  transition:
+    opacity 420ms ease,
+    transform 420ms ease;
+}
+
+.group:hover .stitched-frame::after,
+.stitched-frame:hover::after {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.editorial-rule {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.editorial-rule::before,
+.editorial-rule::after {
+  content: "";
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--line), transparent);
+}
+
+.safe-bottom {
+  padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
 }
